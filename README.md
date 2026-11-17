@@ -99,3 +99,7 @@ Tests cover validation, allocations, expected wages, payments, allowances, corre
 - Forecasts are teaching examples without predictive evaluation. Missing days count as zero, and limited history reduces usefulness.
 - Earlier financial APIs remain for compatibility and testing; new sales in the interface require full payment.
 - Future improvements could include inventory, linked sale/payment corrections, stronger account protection and forecast evaluation.
+
+## AI Assistance Acknowledgement
+
+I used AI tools to support coding, debugging, testing and documentation during this MSc Data Science project. I reviewed and evaluated the suggestions as part of my learning and development process. I take full responsibility for the final code, analysis, documentation and submitted work.
