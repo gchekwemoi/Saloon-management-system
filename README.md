@@ -2,8 +2,6 @@
 
 This is my MSc Data Science Object-Oriented Programming coursework project. It helps a salon record sales, allocate employee revenue, estimate wages and compare receipts with expenses.
 
-[Read the final coursework report](reports/FINAL_REPORT.md).
-
 ## Problem and objectives
 
 Paper records make it difficult to know who served a customer, who collected money and how much each employee contributed. The objectives are to keep records together, validate financial calculations, separate staff permissions and provide simple management reports.
@@ -37,7 +35,6 @@ tests/                         Model, finance, security and Streamlit tests
 .streamlit/config.toml         Theme settings
 requirements.txt               Application dependencies
 requirements-dev.txt           Application and testing dependencies
-reports/FINAL_REPORT.md        Final coursework report
 salon_development.ipynb        Earlier development notebook
 ```
 
