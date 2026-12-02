@@ -40,3 +40,8 @@ credentials*.json
 .virtual_documents/
 .vscode/
 .idea/
+
+# Local coursework reference and Office lock files
+/EXAM (2).pdf
+~$*
+/.coursework-test-*/

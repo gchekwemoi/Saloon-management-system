@@ -11,12 +11,10 @@ Student name: [INSERT FULL NAME]
 
 Registration number: [INSERT REGISTRATION NUMBER]
 
-Submission date: 13 November 2026
-
 GitHub repository: https://github.com/gchekwemoi/Saloon-management-system
 
 ### Abstract
-This project develops an object-oriented Python application for managing a salon's daily transactions. It connects service and product sales, full payments, employee contributions, expected wages and approved expenses. Streamlit provides separate interfaces for authenticated managers and cashiers, while SQLite preserves the records. Abstract classes, inheritance, polymorphism, encapsulation and composition organise the calculations and models. Managers can review reconciliation and make audited corrections; cashiers have restricted access and same-day editing of their own transactions. Two simple forecasting methods demonstrate data-driven decision support. The final software review recorded 367 passing automated tests and successful Streamlit startup. The result is a functional coursework application rather than production payroll or banking software.
+This project develops an object-oriented Python application for managing a salon's daily transactions. It connects service and product sales, full payments, employee contributions, expected wages and approved expenses. Streamlit provides separate interfaces for authenticated managers and cashiers, while SQLite preserves the records. Abstract classes, inheritance, polymorphism, encapsulation and composition organise the calculations and models. Managers can review reconciliation and make audited corrections; cashiers have restricted access and same-day editing of their own transactions. Two simple forecasting methods demonstrate data-driven decision support. The final review recorded 367 passing automated tests.
 
 <!-- PAGE -->
 # 1. Introduction and Problem Statement
@@ -37,7 +35,7 @@ The aim is to develop a functional salon management application that demonstrate
 
 ## 1.2 Scope and development approach
 
-The proposal was submitted before this final report. Development proceeded through domain modelling, integration, interface improvements and automated regression testing. The project remains in the existing repository; the original models and database were not replaced. Customer credit, inventory control, actual wage disbursement and automatic Mobile Money collection are outside the implemented scope.
+I started by modelling employees, service assignments and sales. I then integrated the calculations into the Streamlit application and tested the workflows with temporary databases. Customer credit, inventory control, actual wage disbursement and automatic Mobile Money collection are outside the implemented scope.
 
 <!-- PAGE -->
 # 2. Requirements and System Architecture
@@ -153,7 +151,7 @@ Passwords are stored as independently salted PBKDF2-HMAC-SHA256 hashes using 600
 
 Table 3. Role-specific navigation. Cashier-facing sale and employee results exclude expected wages and wage rates.
 
-The purple, pink, gold and black theme is retained. The sidebar identifies the signed-in account and cashier. Dashboard cards display separated UGX amounts with responsive typography. Alert and form colours improve readability. The cashier dashboard shows all-time collections for sales recorded by that cashier, split into Cash and Mobile Money, with products, expenses and service employees. Total collected equals Cash plus Mobile Money; expenses are displayed separately. No confidential wage summary is shown to cashiers.
+The manager dashboard shows all-time salon collections split into Cash and Mobile Money alongside expected wages. The cashier dashboard shows all-time collections for sales recorded by that cashier, split into Cash and Mobile Money, with products, expenses and service employees. Total collected equals Cash plus Mobile Money; expenses are displayed separately. No confidential wage summary is shown to cashiers.
 
 <!-- PAGE -->
 # 7. Persistence, Corrections and Audit History
@@ -212,9 +210,9 @@ The project uses pytest for automated tests and temporary databases to separate 
 
 Table 4. Main automated verification areas.
 
-The final review run completed with 367 tests passed. A temporary headless Streamlit server returned HTTP 200 from its health endpoint and was then stopped. Git exclusion checks confirmed that representative database, backup, credential, environment and cache paths are ignored; no sensitive files matching the checked tracked-file patterns were found. The live database was not used for regression tests.
+I ran the full suite with `python -m pytest -q -p no:cacheprovider`. All 367 tests passed, including the manager dashboard and report checks for Cash and Mobile Money totals. Tests that exercise storage use temporary databases.
 
-These results support functional correctness for the tested cases. They do not prove production security, forecast accuracy, load capacity or usability for every user. No formal user study or performance benchmark was conducted. Source changes remain local until the tested final version is deliberately published to the repository.
+These results support functional correctness for the tested cases. They do not prove production security, forecast accuracy, load capacity or usability for every user. No formal user study or performance benchmark was conducted.
 
 <!-- PAGE -->
 # 10. Limitations, Future Work and Conclusion
@@ -238,6 +236,10 @@ Useful extensions are linked sale/payment correction, immutable entry timestamps
 The project meets its main objective of applying Python OOP to a practical salon workflow. It links agreed prices, employee contributions, expected wages, full payments and approved expenses in a persistent application. Abstract transaction and forecast interfaces support inheritance and polymorphism, while validated models demonstrate encapsulation and composition. Automated tests and audited corrections make the calculations easier to review. The system is suitable for demonstrating the coursework concepts while its operational and security limits remain explicit.
 
 <!-- PAGE -->
+## AI assistance acknowledgement
+
+I used AI tools to support coding, debugging, testing and documentation. I take responsibility for reviewing the submitted code, calculations and report.
+
 # References
 
 [1] Streamlit, "Streamlit documentation." Accessed: Nov. 13, 2026. [Online]. Available: https://docs.streamlit.io/

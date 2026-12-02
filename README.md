@@ -2,6 +2,8 @@
 
 This is my MSc Data Science Object-Oriented Programming coursework project. It helps a salon record sales, allocate employee revenue, estimate wages and compare receipts with expenses.
 
+[Read the final coursework report](reports/FINAL_REPORT.md).
+
 ## Problem and objectives
 
 Paper records make it difficult to know who served a customer, who collected money and how much each employee contributed. The objectives are to keep records together, validate financial calculations, separate staff permissions and provide simple management reports.
@@ -16,7 +18,7 @@ Paper records make it difficult to know who served a customer, who collected mon
 - Full Cash or Mobile Money payment saved together with each new sale. Mobile Money references are entered manually.
 - Approved allowances and expenses limited to the remaining balance.
 - Cashier dashboard with total collections, Cash, Mobile Money, products, expenses and service employees. Totals cover all sales recorded by that cashier.
-- Manager reconciliation, employee productivity and cashier activity reports.
+- Salon-wide Cash and Mobile Money collections, employee productivity and cashier activity reports.
 - Filtered CSV report downloads for sales, payments, expenses and employee allocations. Select dates, cashier, applicable sale type or payment method, and detailed/daily/weekly/monthly output. Frequency groups results; it does not schedule email reports.
 - Corrections with reasons, timestamps and before/after audit values. Cashiers may edit their own transactions dated today in Kampala time; managers may correct older records and allocations.
 - Moving-average and weekday-pattern forecasts for seven days.
@@ -35,8 +37,7 @@ tests/                         Model, finance, security and Streamlit tests
 .streamlit/config.toml         Theme settings
 requirements.txt               Application dependencies
 requirements-dev.txt           Application and testing dependencies
-SECURITY_AND_CORRECTIONS.md    Account and correction details
-PROJECT_REVIEW.md              Review and presentation guide
+reports/FINAL_REPORT.md        Final coursework report
 salon_development.ipynb        Earlier development notebook
 ```
 

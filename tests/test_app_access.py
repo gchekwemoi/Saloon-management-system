@@ -85,6 +85,8 @@ def test_login_and_cashier_navigation(tmp_path, monkeypatch):
 
 
 def test_manager_dashboard_and_corrections(tmp_path, monkeypatch):
+    from datetime import date
+    from salon_core import ProductTransaction, Payment
     monkeypatch.chdir(tmp_path)
     db = SalonDatabase(tmp_path / 'salon.sqlite3')
     token = db.session_token
@@ -94,6 +96,15 @@ def test_manager_dashboard_and_corrections(tmp_path, monkeypatch):
     assert not app.exception
 
     assert len(app.metric) == 6
+    assert [m.label for m in app.metric[:3]] == ['Total collected', 'Cash', 'Mobile Money']
+    db.record_paid_sale('CASH', date.today(), 'Product', 'Oil', ProductTransaction(1, 12000), payment=Payment(12000, 'Cash'))
+    db.record_paid_sale('MOBILE', date.today(), 'Product', 'Gel', ProductTransaction(1, 8000), payment=Payment(8000, 'Mobile Money', 'MM-OWNER'))
+    app.run()
+    assert [m.value for m in app.metric[:3]] == ['UGX 20,000', 'UGX 12,000', 'UGX 8,000']
+    app.sidebar.radio[0].set_value('Reports').run()
+    assert not app.exception
+    assert [m.label for m in app.metric[:3]] == ['Total collected', 'Cash', 'Mobile Money']
+    assert [m.value for m in app.metric[:3]] == ['UGX 20,000', 'UGX 12,000', 'UGX 8,000']
     app.sidebar.radio[0].set_value('Corrections').run()
     assert not app.exception
 

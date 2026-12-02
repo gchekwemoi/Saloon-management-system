@@ -298,6 +298,15 @@ class SalonDatabase:
                 totals[row['method']] += money(row['amount'])
         return {'collected': sum(totals.values(), Decimal(0)), 'cash': totals['Cash'], 'mobile_money': totals['Mobile Money']}
 
+    def manager_collection_dashboard(self):
+        """All-time salon collections split by recorded payment method."""
+        self.require_manager()
+        totals = {'Cash': Decimal(0), 'Mobile Money': Decimal(0)}
+        with self.connect() as db:
+            for row in db.execute('SELECT amount,method FROM payments'):
+                totals[row['method']] += money(row['amount'])
+        return {'collected': sum(totals.values(), Decimal(0)), 'cash': totals['Cash'], 'mobile_money': totals['Mobile Money']}
+
     def operating_activity(self):
         """Product and expense registers scoped to the authenticated role."""
         user = self.current_user()
