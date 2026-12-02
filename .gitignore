@@ -43,5 +43,7 @@ credentials*.json
 
 # Local coursework reference and Office lock files
 /EXAM (2).pdf
+/CSC8101 - OOP Course Project.pdf
+/reports/Saloon_Management_System_Final_Report.docx
 ~$*
 /.coursework-test-*/

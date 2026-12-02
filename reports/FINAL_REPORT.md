@@ -57,7 +57,8 @@ Figure 1 summarises the existing three-layer structure. Streamlit is used to bui
 ```diagram
 User: Owner/Manager or Cashier
                  | submits input
-app.py: forms, navigation, tables and theme
+app.py: forms, navigation and dashboards
+                 | uses reporting.py for aggregation and CSV exports
                  | calls business methods
 salon_core.py: validation, permissions,
 transactions, calculations and forecasting
@@ -65,7 +66,7 @@ transactions, calculations and forecasting
 salon.sqlite3: persistent business and audit records
 ```
 
-Figure 1. Application architecture. The live interface uses salon_core.py.
+Figure 1. Application architecture. The live interface calls salon_core.py for business rules and persistence. The reporting helpers group filtered records into daily, weekly or monthly output.
 
 <!-- PAGE -->
 # 3. Object-Oriented Design
@@ -152,6 +153,8 @@ Passwords are stored as independently salted PBKDF2-HMAC-SHA256 hashes using 600
 Table 3. Role-specific navigation. Cashier-facing sale and employee results exclude expected wages and wage rates.
 
 The manager dashboard shows all-time salon collections split into Cash and Mobile Money alongside expected wages. The cashier dashboard shows all-time collections for sales recorded by that cashier, split into Cash and Mobile Money, with products, expenses and service employees. Total collected equals Cash plus Mobile Money; expenses are displayed separately. No confidential wage summary is shown to cashiers.
+
+For a demonstration, the manager creates two employees and a cashier account. The cashier then records the service in Table 2. The manager can check staff revenue and expected wages in Reports. This workflow was exercised through automated interface checks and the worked example. A formal usability study was outside the project scope.
 
 <!-- PAGE -->
 # 7. Persistence, Corrections and Audit History
