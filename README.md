@@ -52,17 +52,17 @@ The notebook and original model classes remain as coursework material. The live 
 
 Python privacy conventions do not protect data from someone with direct server access. Application permissions protect normal application use.
 
-## Setup and running
+## Run the app on Windows
 
-Use Python 3.10 or later. Open a terminal in this project folder on Windows:
+Use Python 3.10 or later. In VS Code, choose **Terminal → New Terminal** and confirm PowerShell is open in the project folder containing `app.py`. Run these commands:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open the local address printed in the terminal. On first run, choose a manager username and a password of at least 12 characters. No default password or setup token is provided. Complete initial setup before exposing the app to other users. Existing installations keep their existing accounts.
+Open the **Local URL** printed by Streamlit, usually `http://localhost:8501`. On first run, create a manager account with a password of at least 12 characters. If you already have an account, sign in. Press **Ctrl+C** in the terminal to stop the app.
 
 As manager, register employees and cashiers. Under Settings & Cashiers, create individual Cashier login accounts and link each to the correct cashier record. Sign out; cashiers use the same Sign in page. The authenticated account determines access.
 
@@ -82,7 +82,10 @@ Expected wages are estimates, not wages already paid. Net receipts less expenses
 
 ## Testing
 
+Install the development dependencies before running the test suite.
+
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
